@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayachi Samyal — Portfolio</title>
+    <meta name="description" content="BTech student, published author, Asia Kakehashi Scholar, ML researcher. Writing on policy, culture, and technology.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+    --ink: #1a1612; --ink-mid: #4a4540; --ink-light: #8a847e;
+    --paper: #f8f5f0; --paper-warm: #f0ebe3;
+    --accent: #c9502a; --accent-soft: #e8c4b8; --rule: #d8d0c8;
+    --nav-h: 56px; --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --max: 1080px; --pad: clamp(20px, 5vw, 60px);
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul { list-style: none; }
+strong { font-weight: 500; }
+
+/* NAV */
+.main-nav { position: sticky; top: 0; z-index: 100; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.nav-container { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); height: var(--nav-h); display: flex; align-items: center; gap: 32px; }
+.nav-logo { font-family: var(--serif); font-size: 15px; color: var(--ink); background: none; border: none; cursor: pointer; white-space: nowrap; flex-shrink: 0; padding: 0; }
+.nav-tabs { display: flex; gap: 2px; flex: 1; }
+.nav-tab { font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); background: none; border: none; cursor: pointer; padding: 6px 12px; border-radius: 3px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+.nav-tab:hover, .nav-tab.active { color: var(--ink); background: var(--paper-warm); }
+.nav-mobile-toggle { display: none; background: none; border: none; font-size: 18px; cursor: pointer; color: var(--ink); padding: 4px 8px; margin-left: auto; }
+.nav-mobile-menu { display: none; flex-direction: column; border-top: 1px solid var(--rule); background: var(--paper); padding: 8px 0; }
+.mobile-tab { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-mid); background: none; border: none; cursor: pointer; padding: 12px var(--pad); text-align: left; transition: background 0.15s; }
+.mobile-tab:hover, .mobile-tab.active { background: var(--paper-warm); color: var(--ink); }
+@media (max-width: 768px) { .nav-tabs { display: none; } .nav-mobile-toggle { display: block; } .nav-mobile-menu.open { display: flex; } }
+
+/* TABS */
+.tab-content { display: none; min-height: calc(100vh - var(--nav-h)); animation: fadeIn 0.3s ease; }
+.tab-content.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* HOME HERO */
+.hero-home { max-width: var(--max); margin: 0 auto; padding: clamp(48px, 8vw, 96px) var(--pad) clamp(32px, 5vw, 60px); }
+.hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 24px; }
+.hero-title { font-family: var(--serif); font-size: clamp(64px, 10vw, 120px); line-height: 0.92; color: var(--ink); margin-bottom: 28px; letter-spacing: -0.02em; }
+.hero-rule { width: 48px; height: 2px; background: var(--accent); margin-bottom: 24px; }
+.hero-tagline-row { display: flex; flex-wrap: wrap; gap: 8px 0; align-items: center; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mid); margin-bottom: 24px; }
+.hero-tagline-row .sep { margin: 0 10px; color: var(--rule); }
+.hero-statement { max-width: 580px; font-size: 16px; font-weight: 300; color: var(--ink-mid); line-height: 1.7; margin-bottom: 36px; }
+.hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.cta-primary { display: inline-block; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper); background: var(--ink); padding: 12px 24px; border-radius: 2px; text-decoration: none; transition: background 0.2s; }
+.cta-primary:hover { background: var(--accent); text-decoration: none; }
+.cta-secondary { display: inline-block; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--rule); padding: 12px 24px; border-radius: 2px; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+.cta-secondary:hover { border-color: var(--ink); background: var(--paper-warm); text-decoration: none; }
+
+/* METRICS */
+.metrics-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+@media (max-width: 640px) { .metrics-strip { grid-template-columns: repeat(2, 1fr); } }
+.metric-item { padding: 28px var(--pad); border-right: 1px solid var(--rule); cursor: pointer; transition: background 0.2s; position: relative; overflow: hidden; }
+.metric-item:last-child { border-right: none; }
+.metric-item:hover { background: var(--paper-warm); }
+.metric-num { font-family: var(--serif); font-size: clamp(28px, 4vw, 42px); line-height: 1; color: var(--ink); margin-bottom: 8px; }
+.metric-denom { font-size: 0.55em; color: var(--accent); vertical-align: super; }
+.metric-desc { font-size: 12px; color: var(--ink-mid); line-height: 1.5; }
+.metric-sub { font-size: 11px; color: var(--ink-light); margin-top: 4px; }
+
+/* HIGHLIGHTS */
+.highlights-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-bottom: 1px solid var(--rule); }
+@media (max-width: 640px) { .highlights-grid { grid-template-columns: 1fr; } }
+.highlight-col { padding: clamp(28px, 4vw, 48px) var(--pad); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); cursor: pointer; transition: background 0.2s; position: relative; overflow: hidden; }
+.highlight-col:nth-child(even) { border-right: none; }
+.highlight-col:hover { background: var(--paper-warm); }
+.hcol-label { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.hcol-title { font-family: var(--serif); font-size: clamp(22px, 3vw, 32px); line-height: 1.15; color: var(--ink); margin-bottom: 14px; }
+.hcol-body { font-size: 13px; font-weight: 300; color: var(--ink-mid); line-height: 1.65; margin-bottom: 16px; }
+.hcol-meta { font-size: 11px; letter-spacing: 0.06em; color: var(--ink-light); text-transform: uppercase; margin-bottom: 16px; }
+.hcol-arrow { display: inline-block; font-size: 18px; color: var(--accent); transition: transform 0.2s; }
+.highlight-col:hover .hcol-arrow { transform: translateX(4px); }
+
+/* LANGUAGE */
+.lang-strip { max-width: var(--max); margin: 0 auto; padding: 32px var(--pad); display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.lang-label { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); flex-shrink: 0; width: 72px; }
+.lang-items { display: flex; flex-wrap: wrap; gap: 20px; }
+.lang-item { display: flex; flex-direction: column; gap: 2px; }
+.lang-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.lang-level { font-size: 11px; color: var(--ink-light); }
+
+/* DISCIPLINE PAGES */
+.tab-discipline { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.discipline-header { padding: clamp(40px, 7vw, 80px) 0 clamp(32px, 5vw, 56px); border-bottom: 1px solid var(--rule); margin-bottom: clamp(32px, 5vw, 56px); }
+.disc-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.discipline-title { font-family: var(--serif); font-size: clamp(52px, 8vw, 96px); line-height: 0.92; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 20px; }
+.title-divider { width: 36px; height: 2px; background: var(--accent); margin-bottom: 20px; }
+.discipline-intro { max-width: 560px; font-size: 16px; font-weight: 300; color: var(--ink-mid); line-height: 1.7; }
+.discipline-content { padding-bottom: 80px; }
+
+/* POR */
+.por-section { padding: 36px 0; border-bottom: 1px solid var(--rule); }
+.por-section:last-child { border-bottom: none; }
+.por-header-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.por-section-title { font-family: var(--serif); font-size: clamp(18px, 2.5vw, 26px); color: var(--ink); line-height: 1.2; }
+.por-date { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); flex-shrink: 0; }
+.por-description { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.7; max-width: 680px; margin-bottom: 20px; }
+.por-stats { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 24px; padding: 20px 24px; background: var(--paper-warm); border-radius: 2px; border-left: 3px solid var(--accent); }
+.stat-item { display: flex; flex-direction: column; gap: 4px; }
+.stat-value { font-family: var(--serif); font-size: 28px; line-height: 1; color: var(--ink); }
+.stat-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); }
+.por-responsibilities h3 { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 12px; }
+.por-responsibilities ul { display: flex; flex-direction: column; gap: 8px; }
+.por-responsibilities li { font-size: 14px; font-weight: 300; color: var(--ink-mid); padding-left: 16px; position: relative; line-height: 1.6; }
+.por-responsibilities li::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-size: 12px; }
+.expandable-trigger { margin-top: 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: none; border: 1px solid var(--accent-soft); padding: 8px 16px; border-radius: 2px; cursor: pointer; transition: background 0.2s; display: block; }
+.expandable-trigger:hover { background: var(--accent-soft); }
+.expandable-content { display: none; margin-top: 20px; }
+.expandable-content.active { display: block; }
+.event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.event-card { padding: 20px; background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 2px; }
+.event-card h4 { font-family: var(--serif); font-size: 15px; color: var(--ink); margin-bottom: 8px; }
+.event-card p { font-size: 13px; font-weight: 300; color: var(--ink-mid); line-height: 1.5; }
+
+/* INTERNATIONAL */
+.intl-title-block { margin-bottom: 36px; }
+.program-title { font-family: var(--serif); font-size: clamp(22px, 3vw, 34px); color: var(--ink); margin-bottom: 8px; }
+.program-subhead { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); }
+.detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; margin-bottom: 32px; }
+@media (max-width: 640px) { .detail-grid { grid-template-columns: 1fr; } }
+.detail-block { padding: 28px 32px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.detail-block:nth-child(even) { border-right: none; }
+.detail-block:nth-last-child(-n+2) { border-bottom: none; }
+@media (max-width: 640px) { .detail-block { border-right: none; } .detail-block:last-child { border-bottom: none; } }
+.detail-block h3 { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.detail-block p { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.65; margin-bottom: 10px; }
+.detail-block p:last-child { margin-bottom: 0; }
+.detail-highlight { color: var(--ink) !important; font-weight: 500 !important; font-size: 13px !important; padding: 10px 14px; background: var(--paper-warm); border-left: 2px solid var(--accent); }
+.detail-block ul { display: flex; flex-direction: column; gap: 8px; }
+.detail-block li { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.55; padding-left: 14px; position: relative; }
+.detail-block li::before { content: '·'; position: absolute; left: 0; color: var(--accent); }
+.blog-cta-block { padding-top: 8px; }
+
+/* ARTS */
+.arts-section { padding: 36px 0; border-bottom: 1px solid var(--rule); }
+.arts-section:last-child { border-bottom: none; }
+.arts-section-title { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 28px; }
+.pub-list { display: flex; flex-direction: column; }
+.pub-row { display: grid; grid-template-columns: 80px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.pub-row:last-child { border-bottom: none; }
+.pub-year { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); padding-top: 2px; }
+.pub-body h3 { font-family: var(--serif); font-size: 18px; color: var(--ink); margin-bottom: 8px; line-height: 1.25; }
+.pub-body p { font-size: 13px; font-weight: 300; color: var(--ink-mid); line-height: 1.6; }
+.digital-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+@media (max-width: 480px) { .digital-grid { grid-template-columns: 1fr; } }
+.digital-platform { padding: 28px; background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 2px; }
+.dp-number { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--ink); margin-bottom: 12px; }
+.digital-platform h3 { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+.digital-platform p { font-size: 13px; font-weight: 300; color: var(--ink-mid); line-height: 1.55; }
+.digital-note { font-size: 13px; font-weight: 300; color: var(--ink-mid); line-height: 1.65; padding: 16px 20px; border-left: 2px solid var(--accent); background: var(--paper-warm); }
+.recognition-list { display: flex; flex-direction: column; gap: 0; }
+.rec-item { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.rec-item:last-child { border-bottom: none; }
+.rec-year { font-size: 12px; font-weight: 500; letter-spacing: 0.05em; color: var(--ink-light); }
+.rec-item strong { font-size: 14px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 4px; }
+.rec-item p { font-size: 13px; font-weight: 300; color: var(--ink-mid); }
+
+/* TECHNICAL */
+.tech-section { padding: 36px 0; border-bottom: 1px solid var(--rule); }
+.tech-section:last-child { border-bottom: none; }
+.research-item, .project-item { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.research-item:last-child, .project-item:last-child { border-bottom: none; }
+.res-header, .proj-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.res-header h3, .proj-header h3 { font-family: var(--serif); font-size: clamp(16px, 2vw, 22px); color: var(--ink); line-height: 1.2; }
+.res-org { font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); flex-shrink: 0; }
+.proj-status { font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-light); flex-shrink: 0; }
+.research-item p, .project-item p { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.7; max-width: 700px; margin-bottom: 10px; }
+.res-tech { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); margin-top: 12px; padding: 8px 14px; background: var(--paper-warm); border-radius: 2px; display: inline-block; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+.skill-col h4 { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.skill-col p { font-size: 13px; font-weight: 300; color: var(--ink-mid); line-height: 1.7; }
+
+/* COMPETITIONS */
+.comp-section { padding: 36px 0; border-bottom: 1px solid var(--rule); }
+.comp-section:last-child { border-bottom: none; }
+.awards-table { display: flex; flex-direction: column; }
+.award-row { display: grid; grid-template-columns: 160px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: center; }
+.award-row:last-child { border-bottom: none; }
+@media (max-width: 480px) { .award-row { grid-template-columns: 1fr; gap: 4px; } }
+.award-rank { font-size: 13px; font-weight: 500; color: var(--ink); }
+.highlight-row .award-rank { color: var(--accent); }
+.award-event { font-size: 14px; font-weight: 300; color: var(--ink-mid); }
+
+/* RIPPLE */
+.clickable { position: relative; overflow: hidden; }
+.ripple { position: absolute; border-radius: 50%; background: rgba(201,80,42,0.08); transform: scale(0); animation: rippleAnim 0.6s linear; pointer-events: none; }
+@keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+@media (max-width: 480px) {
+    .pub-row { grid-template-columns: 1fr; gap: 8px; }
+    .rec-item { grid-template-columns: 1fr; gap: 4px; }
+    .highlight-col:nth-child(even) { border-right: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="main-nav">
+    <div class="nav-container">
+        <button class="nav-logo" data-tab="home">Ayachi Samyal</button>
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="home">Home</button>
+            <button class="nav-tab" data-tab="por">POR</button>
+            <button class="nav-tab" data-tab="international">International</button>
+            <button class="nav-tab" data-tab="arts">Arts &amp; Publications</button>
+            <button class="nav-tab" data-tab="technical">Technical &amp; Research</button>
+            <button class="nav-tab" data-tab="competitions">Competitions</button>
+        </div>
+        <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+    </div>
+    <div class="nav-mobile-menu" id="mobileMenu">
+        <button class="mobile-tab" data-tab="home">Home</button>
+        <button class="mobile-tab" data-tab="por">POR</button>
+        <button class="mobile-tab" data-tab="international">International</button>
+        <button class="mobile-tab" data-tab="arts">Arts &amp; Publications</button>
+        <button class="mobile-tab" data-tab="technical">Technical &amp; Research</button>
+        <button class="mobile-tab" data-tab="competitions">Competitions</button>
+    </div>
+</nav>
+
+<!-- HOME -->
+<section id="tab-home" class="tab-content active">
+    <div class="hero-home">
+        <div class="hero-eyebrow">Portfolio · Ayachi Samyal</div>
+        <h1 class="hero-title">Ayachi<br>Samyal</h1>
+        <div class="hero-rule"></div>
+        <p class="hero-tagline-row">
+            <span>BTech Student</span><span class="sep">×</span>
+            <span>Published Author</span><span class="sep">×</span>
+            <span>Asia Kakehashi Scholar</span><span class="sep">×</span>
+            <span>ML Researcher</span>
+        </p>
+        <p class="hero-statement">BTech student working at the intersection of machine learning, science communication, and cross-cultural design. Published author. Japan Ministry of Foreign Affairs fellow. Writing on policy, culture, and technology.</p>
+        <div class="hero-cta-row">
+            <a href="https://aayu-chan-in-japan.vercel.app/" class="cta-primary" target="_blank" rel="noopener">Read My Writing →</a>
+            <a href="mailto:ayachisamyal@gmail.com" class="cta-secondary">Get In Touch</a>
+        </div>
+    </div>
+
+    <div class="metrics-strip">
+        <div class="metric-item clickable" data-navigate="international">
+            <div class="metric-num">1<span class="metric-denom">/21</span></div>
+            <div class="metric-desc">Selected from India for Japanese government scholarship at age 16</div>
+        </div>
+        <div class="metric-item clickable" data-navigate="arts">
+            <div class="metric-num">400K<span class="metric-denom">+</span></div>
+            <div class="metric-desc">Monthly impressions across two Pinterest platforms</div>
+            <div class="metric-sub">Illustration (100K+) · Photography (300K+)</div>
+        </div>
+        <div class="metric-item clickable" data-navigate="arts">
+            <div class="metric-num">200<span class="metric-denom">+</span></div>
+            <div class="metric-desc">Copies of self-published comic sold commercially</div>
+        </div>
+        <div class="metric-item clickable" data-navigate="competitions">
+            <div class="metric-num">23</div>
+            <div class="metric-desc">International rank, Science Olympiad</div>
+        </div>
+    </div>
+
+    <div class="highlights-grid">
+        <div class="highlight-col clickable" data-navigate="international">
+            <div class="hcol-label">International</div>
+            <h2 class="hcol-title">Asia Kakehashi<br>Project Scholar</h2>
+            <p class="hcol-body">Full-year government-funded cultural ambassadorship in Yokohama, Japan. One of 21 from India, 250 across Asia. Fully embedded in Japanese education — not an observer program.</p>
+            <div class="hcol-meta">Japan Ministry of Foreign Affairs · 2021 · Age 16</div>
+            <span class="hcol-arrow">→</span>
+        </div>
+        <div class="highlight-col clickable" data-navigate="arts">
+            <div class="hcol-label">Publications</div>
+            <h2 class="hcol-title">Author<br>Since Age 10</h2>
+            <p class="hcol-body">Three published books — comic addressing child labor (200+ copies sold, donated to Kailash Satyarthi Foundation), poetry collection, debut comic. Youngest speaker at Sangrur Literary Festival.</p>
+            <div class="hcol-meta">Sam Saira (2015) · Bub Dub (2016) · Thoughts of a Dreamy Girl (2017)</div>
+            <span class="hcol-arrow">→</span>
+        </div>
+        <div class="highlight-col clickable" data-navigate="technical">
+            <div class="hcol-label">Research</div>
+            <h2 class="hcol-title">ML Research<br>&amp; Publication</h2>
+            <p class="hcol-body">WHO/EPA-grounded water quality classification system across 1,620 Indian river stations — deployed as a real-time prediction tool. Co-authoring towards A* conference submission.</p>
+            <div class="hcol-meta">C-DAC Mohali · Dr. Sarika Grover · Python · Scikit-learn</div>
+            <span class="hcol-arrow">→</span>
+        </div>
+        <div class="highlight-col clickable" data-navigate="por">
+            <div class="hcol-label">Leadership</div>
+            <h2 class="hcol-title">Head of Outreach,<br>Events &amp; Community</h2>
+            <p class="hcol-body">Led technical programming, community outreach, and event operations for Pixel Club — university's premier coding society. 21+ teams in most recent competition. Managed fully remotely across a live event cycle.</p>
+            <div class="hcol-meta">Pixel Club · 2025–27 · Partnership with Hack with India</div>
+            <span class="hcol-arrow">→</span>
+        </div>
+    </div>
+
+    <div class="lang-strip">
+        <div class="lang-label">Languages</div>
+        <div class="lang-items">
+            <div class="lang-item"><span class="lang-name">English</span><span class="lang-level">Native</span></div>
+            <div class="lang-item"><span class="lang-name">Hindi</span><span class="lang-level">Native</span></div>
+            <div class="lang-item"><span class="lang-name">Punjabi</span><span class="lang-level">Native</span></div>
+            <div class="lang-item"><span class="lang-name">Japanese</span><span class="lang-level">N4</span></div>
+            <div class="lang-item"><span class="lang-name">French</span><span class="lang-level">Elementary</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- POR -->
+<section id="tab-por" class="tab-content tab-discipline">
+    <div class="discipline-header">
+        <div class="disc-eyebrow">Positions of Responsibility</div>
+        <h1 class="discipline-title">Leadership</h1>
+        <div class="title-divider"></div>
+        <p class="discipline-intro">Leadership roles spanning technical events, editorial direction, and program management — demonstrating operational capacity at institutional scale.</p>
+    </div>
+    <div class="discipline-content">
+        <div class="por-section">
+            <div class="por-header-row">
+                <h2 class="por-section-title">Head of Outreach, Events &amp; Community Development — Pixel Club</h2>
+                <span class="por-date">2025–27</span>
+            </div>
+            <p class="por-description">Led external engagement, event programming, and community development for Pixel Club — university's premier coding and technology society. Oversaw end-to-end operations for all student-facing technical events, including full remote coordination of one major competition while physically absent from campus.</p>
+            <div class="por-stats">
+                <div class="stat-item"><span class="stat-value">6–7</span><span class="stat-label">Events per Semester</span></div>
+                <div class="stat-item"><span class="stat-value">200+</span><span class="stat-label">Average Attendance</span></div>
+                <div class="stat-item"><span class="stat-value">21+</span><span class="stat-label">Teams, Last Competition</span></div>
+            </div>
+            <div class="por-responsibilities">
+                <h3>Key Responsibilities</h3>
+                <ul>
+                    <li>Event conceptualisation, budgeting, and end-to-end execution</li>
+                    <li>Speaker acquisition — US tech founders, government forensic officers, corporate VPs</li>
+                    <li>Partnership management with national tech initiatives (Hack with India)</li>
+                    <li>Remote crisis coordination: managed full competition cycle on-call while off-campus</li>
+                    <li>3 further events planned within 2-month window</li>
+                </ul>
+            </div>
+            <button class="expandable-trigger" data-target="oecd-events">View Events &amp; Reports ↓</button>
+            <div class="expandable-content" id="oecd-events">
+                <div class="event-grid">
+                    <div class="event-card"><h4>Cybersecurity Hands-On Workshop</h4><p>Industry expert-led practical session on penetration testing and security protocols. 250+ participants.</p></div>
+                    <div class="event-card"><h4>TED-Style Tech Talk Series</h4><p>Multi-speaker panel: US company founder, police forensic specialist, and corporate VP on technology's societal impact.</p></div>
+                    <div class="event-card"><h4>Inter-University Hackathon</h4><p>48-hour coding competition. 180 participants across 5 universities. Sponsored with industry mentors.</p></div>
+                    <div class="event-card"><h4>Tech Treasure Hunt</h4><p>Campus-wide technical puzzle competition combining coding challenges with physical problem-solving. 21+ teams.</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="por-section">
+            <div class="por-header-row"><h2 class="por-section-title">University Newsletter Editor</h2><span class="por-date">Current</span></div>
+            <p class="por-description">Editorial leadership for campus-wide publication. Content curation, contributor coordination, and editorial direction across diverse campus voices.</p>
+        </div>
+        <div class="por-section">
+            <div class="por-header-row"><h2 class="por-section-title">Management Head — AUP Malang Dance Club</h2><span class="por-date">2026–27</span></div>
+            <p class="por-description">Operations and program management for university cultural organization. Event planning, resource allocation, and team coordination.</p>
+        </div>
+        <div class="por-section">
+            <div class="por-header-row"><h2 class="por-section-title">Library Club Panelist</h2><span class="por-date">Current</span></div>
+            <p class="por-description">Contributing member of campus literary initiative. Book discussions, author talks, and reading program development.</p>
+        </div>
+    </div>
+</section>
+
+<!-- INTERNATIONAL -->
+<section id="tab-international" class="tab-content tab-discipline">
+    <div class="discipline-header">
+        <div class="disc-eyebrow">International Exposure</div>
+        <h1 class="discipline-title">Japan</h1>
+        <div class="title-divider"></div>
+        <p class="discipline-intro">Government-selected cultural ambassador. Year-long full immersion — not an observer program.</p>
+    </div>
+    <div class="discipline-content">
+        <div class="intl-title-block">
+            <h2 class="program-title">Asia Kakehashi Project Scholar</h2>
+            <div class="program-subhead">Japan Ministry of Foreign Affairs · 2021 · Age 16 · One of 21 from India</div>
+        </div>
+        <div class="detail-grid">
+            <div class="detail-block">
+                <h3>Selection</h3>
+                <p>Fully-funded, year-long cultural ambassadorship with stipend. Competed against thousands of Indian applicants for one of 21 spots. 250 scholars across Asia total.</p>
+            </div>
+            <div class="detail-block">
+                <h3>Academic Placement</h3>
+                <p>Full academic year at Yokohama Hiranuma High School. Fully embedded — attending classes in Japanese, competing academically in second language.</p>
+                <p class="detail-highlight">2nd highest score in school-wide English examination among all students.</p>
+            </div>
+            <div class="detail-block">
+                <h3>Cultural Practice</h3>
+                <ul>
+                    <li><strong>Kyuudo (Japanese Archery)</strong> — Traditional martial art rooted in Zen philosophy</li>
+                    <li><strong>Tea Ceremony</strong> — Formal practice requiring technical mastery</li>
+                    <li><strong>Calligraphy &amp; Stamp Carving</strong> — Traditional arts at intermediate level</li>
+                    <li><strong>Athletics</strong> — Basketball, badminton, annual marathon training</li>
+                </ul>
+            </div>
+            <div class="detail-block">
+                <h3>Significance</h3>
+                <p>Genuine operational-depth immersion — living with a host family, navigating a foreign education system, practicing martial arts, performing academically in Japanese at 16.</p>
+                <p>The experience directly informs the policy writing published at <a href="https://aayu-chan-in-japan.vercel.app/essays/" target="_blank" rel="noopener">aayu-chan-in-japan.vercel.app</a>.</p>
+            </div>
+        </div>
+        <div class="blog-cta-block">
+            <a href="https://aayu-chan-in-japan.vercel.app/research/essays/" class="cta-primary" target="_blank" rel="noopener">Read Japan Writing →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ARTS -->
+<section id="tab-arts" class="tab-content tab-discipline">
+    <div class="discipline-header">
+        <div class="disc-eyebrow">Arts &amp; Publications</div>
+        <h1 class="discipline-title">Creative<br>Work</h1>
+        <div class="title-divider"></div>
+        <p class="discipline-intro">Published author since age 10. 400K+ monthly reach. Competitive illustrator in national and international forums.</p>
+    </div>
+    <div class="discipline-content">
+        <div class="arts-section">
+            <h2 class="arts-section-title">Publications</h2>
+            <div class="pub-list">
+                <div class="pub-row"><span class="pub-year">In Progress</span><div class="pub-body"><h3>Mental Health Comic Strip Series</h3><p>Original comic strip series addressing post-COVID mental health in young adults. Combining sequential narrative with research-informed subject matter. Targeting external publication.</p></div></div>
+                <div class="pub-row"><span class="pub-year">In Progress</span><div class="pub-body"><h3>4-Koma Comic Strips</h3><p>Short-form 4-panel comic series. Ongoing format exploring contemporary experiences.</p></div></div>
+                <div class="pub-row"><span class="pub-year">In Progress</span><div class="pub-body"><h3>Original Manga Series</h3><p>Long-form sequential narrative combining traditional ink with contemporary storytelling. Submitted to COAMIX Silent Manga Audition — international professional competition.</p></div></div>
+                <div class="pub-row"><span class="pub-year">2017</span><div class="pub-body"><h3>Thoughts of a Dreamy Girl</h3><p>Published poetry collection exploring identity and creative consciousness.</p></div></div>
+                <div class="pub-row"><span class="pub-year">2016</span><div class="pub-body"><h3>Bub Dub</h3><p>Self-published comic addressing child labour. <strong>200+ copies sold commercially.</strong> Additional copies donated to Kailash Satyarthi Foundation.</p></div></div>
+                <div class="pub-row"><span class="pub-year">2015</span><div class="pub-body"><h3>Sam Saira</h3><p>Debut comic. Led to invitation as youngest speaker at Sangrur Literary Festival at age 10.</p></div></div>
+            </div>
+        </div>
+        <div class="arts-section">
+            <h2 class="arts-section-title">Digital Reach</h2>
+            <div class="digital-grid">
+                <div class="digital-platform"><div class="dp-number">100K+</div><h3>Illustration Account</h3><p>Original art, comics, and illustration content. Monthly impressions driven by consistent original output and content strategy.</p></div>
+                <div class="digital-platform"><div class="dp-number">300K+</div><h3>Photography &amp; Aesthetics</h3><p>Curated photography and visual content demonstrating algorithmic and audience intuition across a second independently managed platform.</p></div>
+            </div>
+            <p class="digital-note">Combined: <strong>400,000+ monthly impressions</strong> across two independently managed Pinterest platforms. Demonstrates content strategy capability, audience-building, and platform fluency — not passive accumulation.</p>
+        </div>
+        <div class="arts-section">
+            <h2 class="arts-section-title">Recognition</h2>
+            <div class="recognition-list">
+                <div class="rec-item"><span class="rec-year">2015</span><div><strong>Youngest Speaker — Sangrur Literary Festival</strong><p>Invited at age 10 following debut publication. Youngest speaker in festival history.</p></div></div>
+                <div class="rec-item"><span class="rec-year">2025</span><div><strong>1st Place — Amity Inter-University Art Contest</strong></div></div>
+                <div class="rec-item"><span class="rec-year">2024–25</span><div><strong>Winner — NSS Contest (Consecutive Years)</strong></div></div>
+                <div class="rec-item"><span class="rec-year">2023</span><div><strong>1st Place — Amity's Got Talent, Painting</strong></div></div>
+                <div class="rec-item"><span class="rec-year">2019</span><div><strong>1st Place — National Art Competition</strong></div></div>
+                <div class="rec-item"><span class="rec-year">2017</span><div><strong>2nd Place — Inter-School Art Competition, Chandigarh</strong></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNICAL -->
+<section id="tab-technical" class="tab-content tab-discipline">
+    <div class="discipline-header">
+        <div class="disc-eyebrow">Technical &amp; Research</div>
+        <h1 class="discipline-title">Research</h1>
+        <div class="title-divider"></div>
+        <p class="discipline-intro">Machine learning research at government institutions, environmental AI applications, and technical project development.</p>
+    </div>
+    <div class="discipline-content">
+        <div class="tech-section">
+            <h2 class="arts-section-title">Research Experience</h2>
+            <div class="research-item">
+                <div class="res-header"><h3>River Water Quality Classification — ML Internship</h3><span class="res-org">C-DAC Mohali · Government Research Institution</span></div>
+                <p><strong>Problem:</strong> Classify Indian river water potability at national scale into actionable safety tiers from real-world physicochemical monitoring data. Dataset: 1,620 river monitoring stations across India, 19 parameters.</p>
+                <p><strong>Method:</strong> Rule-based classification system encoding WHO and EPA thresholds. Random Forest for validation and feature-importance. Feature importance: Fecal Coliform (0.389), Total Coliform (0.250), BOD (0.197).</p>
+                <p><strong>Result:</strong> Deployed as an interactive prediction interface. 961 of 1,620 monitored Indian river stations classified as Bad quality under WHO/EPA standards.</p>
+                <div class="res-tech">Python · Scikit-learn · Random Forest · Pandas · Seaborn · WHO/EPA Standards</div>
+            </div>
+            <div class="research-item">
+                <div class="res-header"><h3>Diatom-Based Biofuel Research</h3><span class="res-org">Under Dr. Sarika Grover, Environmental Sciences</span></div>
+                <p>Investigating diatom lipid yield potential as a feedstock for third-generation biofuel production. Literature review, data collection, spatial mapping, and preprocessing for ML-assisted analysis.</p>
+                <div class="res-tech">Machine Learning · GIS · Data Engineering · Environmental Sciences</div>
+            </div>
+        </div>
+        <div class="tech-section">
+            <h2 class="arts-section-title">In Progress — Publications &amp; Projects</h2>
+            <div class="research-item">
+                <div class="res-header"><h3>A* Conference Paper — ML Research</h3><span class="res-org">With ML Faculty Supervisor · Target: 2025–26</span></div>
+                <p>Co-authoring towards submission to an A*-ranked international conference. Details withheld pending submission.</p>
+                <div class="res-tech">Machine Learning · Academic Publication · In Progress</div>
+            </div>
+            <div class="research-item">
+                <div class="res-header"><h3>IoT in Healthcare — Book Chapter</h3><span class="res-org">Sole Author · Edited Academic Volume</span></div>
+                <p>Sole-authored chapter on IoT applications in healthcare. Covers sensor integration, data pipelines, and patient monitoring architectures.</p>
+                <div class="res-tech">IoT · Healthcare Systems · Academic Writing</div>
+            </div>
+            <div class="research-item">
+                <div class="res-header"><h3>Policy &amp; Conflict Prediction — Minor Project</h3><span class="res-org">Collaborative · In Development</span></div>
+                <p>NLP-based analysis of statements by world leaders to classify conflict-escalation risk. Combines political science framing with ML classification methodology.</p>
+                <div class="res-tech">NLP · Text Classification · Policy Analysis · Python</div>
+            </div>
+        </div>
+        <div class="tech-section">
+            <h2 class="arts-section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-col"><h4>Development</h4><p>Python · C/C++ · Java · JavaScript · HTML/CSS · Git</p></div>
+                <div class="skill-col"><h4>ML &amp; Data</h4><p>Scikit-learn · Random Forest · Pandas · NumPy · Seaborn · Matplotlib · GIS</p></div>
+                <div class="skill-col"><h4>Creative</h4><p>Traditional Ink · Micron Pens · Mixed Media · Figma · Photography</p></div>
+                <div class="skill-col"><h4>Languages</h4><p>EN · HI · PU (Native) · JP N4 · FR Elementary</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPETITIONS -->
+<section id="tab-competitions" class="tab-content tab-discipline">
+    <div class="discipline-header">
+        <div class="disc-eyebrow">Competitions &amp; Academic Distinction</div>
+        <h1 class="discipline-title">Awards</h1>
+        <div class="title-divider"></div>
+        <p class="discipline-intro">Sustained competitive performance since childhood across academic olympiads, robotics, and visual arts.</p>
+    </div>
+    <div class="discipline-content">
+        <div class="comp-section">
+            <h2 class="arts-section-title">Academic Olympiads</h2>
+            <div class="awards-table">
+                <div class="award-row highlight-row"><span class="award-rank">International Rank 23</span><span class="award-event">Science Olympiad</span></div>
+                <div class="award-row highlight-row"><span class="award-rank">Zonal Rank 4</span><span class="award-event">Science Olympiad</span></div>
+            </div>
+        </div>
+        <div class="comp-section">
+            <h2 class="arts-section-title">Robotics &amp; Technical</h2>
+            <div class="awards-table">
+                <div class="award-row"><span class="award-rank">1st Place</span><span class="award-event">Inter-School Robotics Cup, 2018</span></div>
+            </div>
+        </div>
+        <div class="comp-section">
+            <h2 class="arts-section-title">Visual Arts</h2>
+            <div class="awards-table">
+                <div class="award-row"><span class="award-rank">1st Place</span><span class="award-event">National Art Competition, 2019</span></div>
+                <div class="award-row"><span class="award-rank">1st Place</span><span class="award-event">Amity Inter-University Art Contest, 2025</span></div>
+                <div class="award-row"><span class="award-rank">1st Place</span><span class="award-event">Amity's Got Talent — Painting, 2023</span></div>
+                <div class="award-row"><span class="award-rank">Winner</span><span class="award-event">NSS Contest, 2024 &amp; 2025</span></div>
+                <div class="award-row"><span class="award-rank">2nd Place</span><span class="award-event">Inter-School Art Competition, Chandigarh, 2017</span></div>
+            </div>
+        </div>
+        <div class="comp-section">
+            <h2 class="arts-section-title">Writing &amp; Speaking</h2>
+            <div class="awards-table">
+                <div class="award-row highlight-row"><span class="award-rank">Youngest Speaker</span><span class="award-event">Sangrur Literary Festival, 2015 (Age 10)</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const allTabs = document.querySelectorAll('.nav-tab, .mobile-tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function switchTab(name) {
+        if (!document.getElementById('tab-' + name)) return;
+        allTabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+        tabContents.forEach(c => c.classList.toggle('active', c.id === 'tab-' + name));
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        mobileMenu.classList.remove('open');
+    }
+
+    allTabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+    document.querySelector('.nav-logo').addEventListener('click', () => switchTab('home'));
+    document.getElementById('mobileToggle').addEventListener('click', () => mobileMenu.classList.toggle('open'));
+
+    document.querySelectorAll('[data-navigate]').forEach(el =>
+        el.addEventListener('click', () => switchTab(el.dataset.navigate))
+    );
+
+    document.querySelectorAll('.expandable-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const content = document.getElementById(btn.dataset.target);
+            if (!content) return;
+            content.classList.toggle('active');
+            btn.textContent = content.classList.contains('active') ? 'Hide Events ↑' : 'View Events & Reports ↓';
+        });
+    });
+
+    document.querySelectorAll('.clickable').forEach(el => {
+        el.addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const r = document.createElement('span');
+            r.className = 'ripple';
+            r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+            this.querySelector('.ripple')?.remove();
+            this.appendChild(r);
+            setTimeout(() => r.remove(), 650);
+        });
+    });
+
+    const tabs = ['home','por','international','arts','technical','competitions'];
+    document.addEventListener('keydown', e => {
+        const i = parseInt(e.key) - 1;
+        if (i >= 0 && i < tabs.length) switchTab(tabs[i]);
+    });
+});
+</script>
+</body>
+</html>
